@@ -2654,7 +2654,7 @@ test deterministic control flow around flaky tools rather than ML math.
 
 **Source:** First-hand OA — **Accenture AI Engineer HackerRank Assessment** (10 Oct 2026, Q2;
 logged in `Python Interview & HackerRank Question Bank service-Based_compnay.md` and
-`Consensus Orchestrator for Translation Accenture Agent Problem.md`).
+[`Consensus Orchestrator for Translation Accenture Agent Problem.md`](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md)).
 
 ---
 

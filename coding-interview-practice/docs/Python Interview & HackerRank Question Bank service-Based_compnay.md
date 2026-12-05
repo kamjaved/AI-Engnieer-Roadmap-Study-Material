@@ -2,7 +2,7 @@
 
 For a 3-year Python candidate at Indian service and Big-4 firms, the questions that come up again and again are basic: list vs tuple, decorators, generators and comprehensions, OOP (`__init__`, `self`, inheritance), shallow vs deep copy, and easy coding tasks (Fibonacci, character frequency, reversing strings or words, sorting, flattening a nested list). The HackerRank online assessment (OA) adds 1–2 easy-to-medium problems plus Python and DBMS MCQs. Master those and you cover most of what candidates actually report.
 
-> **My own attempts:** see [My Experience: Real Assessments I Attempted](#my-experience-real-assessments-i-attempted) at the end of this file (latest: Accenture AI Engineer, 10 Oct 2026).
+> **My own attempts:** see [My Experience: Real Assessments I Attempted](#my-experience-real-assessments-i-attempted) at the end of this file (latest: Accenture AI Engineer assessment 2, 4 Dec 2026).
 
 ## TL;DR
 - **Most reported across companies:** list vs tuple (TCS, Wipro, Capgemini, Infosys); decorators (Accenture, Wipro, Infosys, Capgemini); Fibonacci (TCS, Capgemini, Wipro); and string or frequency programs (Accenture, Deloitte, Infosys, Capgemini). Generators, comprehensions, OOP/inheritance, shallow vs deep copy and `*args/**kwargs` come next.
@@ -1251,14 +1251,41 @@ def print_from_stream(n: int, stream: EvenStream | OddStream | None = None) -> N
 
 | Date | Company | Role | # | Problem | Type | Full write-up |
 |---|---|---|---|---|---|---|
+| 4 Dec 2026 | Accenture | AI Engineer | Q1 | Visiting Cities | Dynamic programming | [Short + full assessment](../accenture/Assessment%202/question.md#q1-visiting-cities) |
+| 4 Dec 2026 | Accenture | AI Engineer | Q2 | Irregular-Ops Rebooking Workflow (Northbeam Airlines) | Multi-agent orchestration | [Short + full assessment](../accenture/Assessment%202/question.md#q2-agent-building-irregular-ops-rebooking-workflow) |
 | 10 Oct 2026 | Accenture | AI Engineer | Q1 | Lexicographical Binary Substring Replacement | Engineering / string simulation | [Below](#q1--lexicographical-binary-substring-replacement) |
-| 10 Oct 2026 | Accenture | AI Engineer | Q2 | Consensus Orchestrator for Translation Quality Review | AI agent build (`consensus_workflow.py`) | [Short version below](#q2--consensus-orchestrator-for-translation-quality-review-short-version) · [Full doc](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md) |
+| 10 Oct 2026 | Accenture | AI Engineer | Q2 | Consensus Orchestrator for Translation Quality Review | AI agent build (`consensus_workflow.py`) | [Short version below](#q2--consensus-orchestrator-for-translation-quality-review-short-version) · [Full doc](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md) |
+
+### Accenture — AI Engineer — Assessment 2 (4 Dec 2026)
+
+- **Format:** 120-minute HackerRank assessment with 2 questions: one dynamic-programming coding problem and one agent-building project.
+- **Full reconstructed statement:** [Assessment 2: question.md](../accenture/Assessment%202/question.md)
+- **My result:** _(fill in)_
+- **Pattern to remember:** Q1 was a shortest/minimum-cost path problem with a red/blue line switch cost; Q2 tested validation, retries, independent constraint checks, priority selection and honest agent-failure handling.
+
+#### Assessment 2 — Q1: Visiting Cities (short version)
+
+Given arrays `red` and `blue` for travel between consecutive cities and a `blueCost` penalty for starting or switching to the blue line, implement `minimumCost(red, blue, blueCost)` to return the minimum cost to reach every city from city 0.
+
+Use two running costs per state: minimum cost ending on the red line and minimum cost ending on the blue line. Each city transition considers staying on a line and switching to the other line. The red line switch is free; switching to blue costs `blueCost`.
+
+- **Complexity:** O(n) time, O(n) output/state or O(1) with rolling state.
+- **Full statement and samples:** [Assessment 2, Q1](../accenture/Assessment%202/question.md#q1-visiting-cities)
+
+#### Assessment 2 — Q2: Irregular-Ops Rebooking Workflow (short version)
+
+Build the orchestrator for a Northbeam Airlines passenger rebooking workflow. Implement `decide()` and the TODO helpers in `src/orchestrator.py`, and write `prompts/rebooking_agent.txt`.
+
+The workflow interprets the passenger's needs, validates the interpretation, asks a rebooking-options agent for candidates, independently checks hard constraints and mandatory needs, selects by the configured priority, and escalates safely when no flight survives. Agent calls use one retry after an unavailable/failure response and must produce a complete trace.
+
+- **Deliverables:** `src/orchestrator.py`, `prompts/rebooking_agent.txt`, `APPROACH.md`
+- **Full project statement and reconstructed boilerplate:** [Assessment 2, Q2](../accenture/Assessment%202/question.md#q2-agent-building-irregular-ops-rebooking-workflow)
 
 ### Accenture — AI Engineer (10 Oct 2026)
 
 - **Format:** 2 questions: one pure engineering problem and one AI-agent build task.
 - **My result:** _(fill in)_
-- **Related prep:** [Accenture-AI-Engineer-HackerRank-Assessment.md](./Accenture-AI-Engineer-HackerRank-Assessment.md)
+- **Related prep:** [Accenture-AI-Engineer-HackerRank-Assessment.md](../accenture/Assessment%201/Accenture-AI-Engineer-HackerRank-Assessment.md)
 - **Pattern to remember:** neither question needed an ML library. Q1 tested careful reading of a simulation spec; Q2 tested deterministic control flow (validation, retries, voting, escalation, trace) around nondeterministic tools. Both reward reading the rules in order and testing the boundaries.
 
 ---
@@ -1372,7 +1399,7 @@ if __name__ == "__main__":
 #### Q2 — Consensus Orchestrator for Translation Quality Review (short version)
 
 - **Category:** AI agent build / orchestration · **Difficulty:** Medium · **File to write:** `consensus_workflow.py` · **Function:** `review()`
-- **Full problem statement, 10 worked examples, 24 edge cases, boilerplate and design tradeoffs:** [Consensus Orchestrator for Translation Accenture Agent Problem.md](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md)
+- **Full problem statement, 10 worked examples, 24 edge cases, boilerplate and design tradeoffs:** [Consensus Orchestrator for Translation Accenture Agent Problem.md](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md)
 - **Fact vs reconstruction:** the rater list, the 7 business rules, the `QUORUM_APPROVE` reason code, the `"success"` trace status, the `approvals`/`rejections` summary, the rule that an invalid request has a null reason and an empty trace, and the failing `.status` smoke tests come from my screenshots and memory. Field names beyond those, the other reason codes and the rater interface are reconstructed assumptions. The full doc labels each one **[FACT]** or **[ASSUMPTION]**.
 
 **Problem Description**
@@ -1510,7 +1537,7 @@ Input segment: `{"id": "seg-002", "text": "   "}`
 - Mutable default arguments (`trace=[]`) leak the trace between calls.
 - Return a result object on **every** path. My failing smoke tests showed `'NoneType' object has no attribute 'status'`, which most likely means `review()` still returned `None`; start by returning a placeholder result everywhere, then fill in the rules in order.
 
-**Skeleton** (full typed boilerplate, mock harness and pytest file are in the [full doc](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#10-boilerplate))
+**Skeleton** (full typed boilerplate, mock harness and pytest file are in the [full doc](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#10-boilerplate))
 
 ```python
 from __future__ import annotations
@@ -1528,7 +1555,7 @@ def review(request: Mapping[str, Any], panel: Sequence["Rater"]) -> "ReviewResul
 
 **Where to go deeper (in the full doc)**
 
-- [Part 1: closest public analogues and the "no public copy found" check](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#part-1-research-findings)
-- [Rules in strict order of evaluation](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#3-rules-precise-in-order-of-evaluation) and [output contract](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#5-output-contract)
-- [10 worked samples](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#6-sample-cases) and [24 edge cases](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#7-edge-cases-and-ambiguities-to-consider)
-- [Part 3: design tradeoffs (sequential vs async, veto, retries, trace as an event log)](./Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#part-3-design-and-engineering-tradeoffs-for-a-reacttsnode-engineer-moving-into-genai-architecture)
+- [Part 1: closest public analogues and the "no public copy found" check](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#part-1-research-findings)
+- [Rules in strict order of evaluation](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#3-rules-precise-in-order-of-evaluation) and [output contract](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#5-output-contract)
+- [10 worked samples](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#6-sample-cases) and [24 edge cases](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#7-edge-cases-and-ambiguities-to-consider)
+- [Part 3: design tradeoffs (sequential vs async, veto, retries, trace as an event log)](../accenture/Assessment%201/Consensus%20Orchestrator%20for%20Translation%20Accenture%20Agent%20Problem.md#part-3-design-and-engineering-tradeoffs-for-a-reacttsnode-engineer-moving-into-genai-architecture)
